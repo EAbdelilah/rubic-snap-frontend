@@ -1,6 +1,7 @@
 import type { OnTransactionHandler } from '@metamask/snaps-types';
 import { copyable, image, panel, text } from '@metamask/snaps-ui';
 
+import { AUTHORIZED_TOKENS } from './consts/authorized-tokens';
 import { instruction } from './consts/instruction';
 import type { ApiRequest } from './models/api-request';
 import type { MmNode } from './models/mm-node';
@@ -14,6 +15,16 @@ export const onTransaction: OnTransactionHandler = async ({
 }) => {
   try {
     const { data, value, to } = transaction;
+
+    if (!AUTHORIZED_TOKENS.includes(String(to))) {
+      return {
+        content: panel([
+          text('Transaction blocked.'),
+          text('This token is not supported.'),
+        ]),
+      };
+    }
+
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const networkId = parseInt(chainId.split(':')[1]!, 16);
 

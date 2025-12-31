@@ -1,0 +1,3 @@
+export const AUTHORIZED_TOKENS: string[] = [
+  '0x1111111111111111111111111111111111111111', // Example token
+];
